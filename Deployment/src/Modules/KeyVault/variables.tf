@@ -22,6 +22,11 @@ variable "read_access_objects" {
   type = map(string)
 }
 
+variable "enable_rbac_authorization" {
+  type    = bool
+  default = false
+}
+
 variable "secrets" {
   type = map(string)
 }
@@ -31,7 +36,7 @@ variable "tags" {
 }
 
 variable "allowed_subnet_ids" {
-  type = list
+  type = list(any)
 }
 
 variable "allowed_ips" {
