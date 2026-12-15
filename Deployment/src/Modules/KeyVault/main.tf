@@ -83,6 +83,7 @@ resource "azurerm_role_assignment" "kv_secrets_officer_terraform" {
   scope                = azurerm_key_vault.kv.id
   role_definition_name = "Key Vault Secrets Officer"
   principal_id         = data.azurerm_client_config.current.object_id
+  principal_type       = "ServicePrincipal"
 }
 
 # Terraform execution identity - key management
@@ -90,6 +91,7 @@ resource "azurerm_role_assignment" "kv_crypto_officer_terraform" {
   scope                = azurerm_key_vault.kv.id
   role_definition_name = "Key Vault Crypto Officer"
   principal_id         = data.azurerm_client_config.current.object_id
+  principal_type       = "ServicePrincipal"
 }
 
 # Application identities - read key, secret and certificate metadata
@@ -98,6 +100,7 @@ resource "azurerm_role_assignment" "kv_reader_read_access" {
   scope                = azurerm_key_vault.kv.id
   role_definition_name = "Key Vault Reader"
   principal_id         = each.value
+  principal_type       = "ServicePrincipal"
 }
 
 # Application identities - read secret values
@@ -106,6 +109,7 @@ resource "azurerm_role_assignment" "kv_secrets_user_read_access" {
   scope                = azurerm_key_vault.kv.id
   role_definition_name = "Key Vault Secrets User"
   principal_id         = each.value
+  principal_type       = "ServicePrincipal"
 }
 
 
