@@ -24,7 +24,7 @@ variable "read_access_objects" {
 
 variable "enable_rbac_authorization" {
   type    = bool
-  default = false
+  default = true
 }
 
 variable "secrets" {
