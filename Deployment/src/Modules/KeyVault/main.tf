@@ -103,9 +103,12 @@ resource "azurerm_role_assignment" "kv_reader_read_access" {
   principal_type       = "ServicePrincipal"
 }
 
-# Application identities - read secret values
 resource "azurerm_role_assignment" "kv_secrets_user_read_access" {
-  for_each             = var.read_access_objects
+  for_each = {
+    for k, v in var.read_access_objects : k => v
+    if k != "webapp_service"
+  }
+
   scope                = azurerm_key_vault.kv.id
   role_definition_name = "Key Vault Secrets User"
   principal_id         = each.value
